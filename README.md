@@ -26,7 +26,7 @@ Saathi is **not a medical or mental-health diagnostic tool**. Its AI-generated e
 3. Add your Gemini API key to the server-only `GEMINI_API_KEY` variable.
 4. Start the app with `npm run dev`.
 
-For production, run `npm run build` and then `npm start`. The Express server serves the built frontend and the `/api/analyze` endpoint. Deploy it as a Node.js service; a static-only host cannot run the private AI endpoint.
+For production, run `npm run build` and then `npm start` to serve the frontend and `/api/analyze` through Express on a Node.js host. The repository also includes `api/analyze.ts` for Vercel's serverless-function routing, so the existing Vercel deployment can serve the private AI endpoint when `GEMINI_API_KEY` is configured in Vercel's server environment.
 
 ## Privacy
 
