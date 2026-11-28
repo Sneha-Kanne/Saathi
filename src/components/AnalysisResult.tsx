@@ -75,7 +75,7 @@ export default function AnalysisResult({ data, onSave }: Props) {
           </div>
 
           <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-400 mb-4">AI Summary</h3>
+            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-400 mb-4">AI Reflection</h3>
             <p className="text-slate-700 leading-relaxed">{data.summary}</p>
           </div>
         </div>
