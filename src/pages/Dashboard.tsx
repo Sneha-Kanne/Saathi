@@ -158,7 +158,7 @@ function RiskBadge({ level }: { level: string }) {
 
   return (
     <span className={cn("px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase border", styles)}>
-      {level} Risk
+      {level} signal
     </span>
   );
 }
