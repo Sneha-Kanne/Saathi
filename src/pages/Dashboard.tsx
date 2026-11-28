@@ -13,7 +13,7 @@ import { Trash2, HeartHandshake, Calendar, AlertCircle } from 'lucide-react';
 import { format } from 'date-fns';
 import { HistoryEntry } from '../lib/types';
 import { generateSeedData } from '../lib/seedData';
-import { loadHistory, saveHistory } from '../lib/storage';
+import { loadHistory as readHistory, saveHistory } from '../lib/storage';
 
 export default function Dashboard() {
   const [history, setHistory] = useState<HistoryEntry[]>([]);
@@ -23,7 +23,7 @@ export default function Dashboard() {
   }, []);
 
   const loadHistory = () => {
-    const data = loadHistory();
+    const data = readHistory();
     setHistory(data);
   };
 
@@ -35,7 +35,7 @@ export default function Dashboard() {
 
   const loadDemoData = () => {
     const seed = generateSeedData();
-    const current = loadHistory();
+    const current = readHistory();
     const byId = new Map([...seed, ...current].map((entry) => [entry.id, entry]));
     const merged = [...byId.values()].sort((a, b) => b.timestamp - a.timestamp).slice(0, 200);
     if (saveHistory(merged)) setHistory(merged);
