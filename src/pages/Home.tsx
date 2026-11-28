@@ -24,7 +24,7 @@ export default function Home() {
       setResult(data);
     } catch (err) {
       console.error(err);
-      setError("Failed to analyze. Please try again later.");
+      setError(err instanceof Error ? err.message : "Analysis is temporarily unavailable. Please try again later.");
     } finally {
       setIsAnalyzing(false);
     }
