@@ -1,85 +1,41 @@
 # Saathi
 
-Saathi is a modern web application designed to provide emotional support and meaningful connections. It aims to create a safe digital environment where users can express themselves, interact, and feel understood.
+Saathi is a multilingual journaling and self-reflection web app. Users can write in English, Hindi, Telugu, or mixed language and receive an AI-generated reflection on the emotions expressed in their entry.
 
----
+Saathi is **not a medical or mental-health diagnostic tool**. Its AI-generated emotion scores and language cues are approximate text interpretations and must not be treated as clinical measurements or professional advice.
 
-## Key Features
+## Features
 
-* Interactive user interface for communication
-* Focus on emotional well-being
-* Fast and responsive design
-* Scalable architecture using modern web technologies
-* Clean and intuitive user experience
+- Journal entries in English, Hindi, Telugu, and mixed expressions
+- AI-generated emotion reflection and summary
+- Optional local journal history and trend chart
+- Demo entries for exploring the dashboard
+- Responsive React interface
 
----
+## Tech stack
 
-## Tech Stack
+- React 19, TypeScript, Vite, Tailwind CSS
+- Express server for the private AI API
+- Google Gemini via `@google/genai`
+- Browser localStorage for journal history
 
-*  React.js
-*  JavaScript (ES6+)
-*  CSS
-*  Node.js & npm
-*  Babel (for transpiling)
+## Setup
 
----
+1. Install dependencies: `npm install`
+2. Copy `.env.example` to `.env`
+3. Add your Gemini API key to the server-only `GEMINI_API_KEY` variable.
+4. Start the app with `npm run dev`.
 
-##  Project Structure
+For production, run `npm run build` and then `npm start`. The Express server serves the built frontend and the `/api/analyze` endpoint. Deploy it as a Node.js service; a static-only host cannot run the private AI endpoint.
 
-```
-Saathi/
-│── src/
-│   ├── components/
-│   ├── pages/
-│   ├── App.js
-│   └── index.js
-│── public/
-│── package.json
-│── node_modules/
-```
+## Privacy
 
----
+The Gemini API key is read only by the server and is never embedded in the browser bundle. Journal entries are saved in the current browser's localStorage when the user chooses Save; they are not synced between devices or protected by an account. Anyone with access to the same browser profile may be able to view them. Avoid entering identifying or highly sensitive information. Clearing browser site data removes locally stored entries.
 
-##  Installation & Setup
+## Demo data
 
-1. Clone the repository:
+The Dashboard's Load Demo Data action adds sample entries. Repeated clicks do not duplicate the same sample records.
 
-```
-git clone https://github.com/Sneha-Kanne/Saathi.git
-```
+## Verification
 
-2. Navigate to project folder:
-
-```
-cd Saathi
-```
-
-3. Install dependencies:
-
-```
-npm install
-```
-
-4. Run the app:
-
-```
-npm start
-```
-
----
-
-##  Future Enhancements
-
-*  Authentication system
-*  AI-based emotional assistant
-*  Improved mobile responsiveness
-*  Real-time chat features
-*  User insights and analytics
-
----
-
-##  Vision
-
-Saathi is not just a project, it is an initiative to bridge the gap between technology and emotional well-being.
-The goal is to make support accessible, simple, and human-centered.
-
+Run `npm run lint` and `npm run build`. GitHub Actions runs both checks for pushes to the maintenance branch and pull requests.
