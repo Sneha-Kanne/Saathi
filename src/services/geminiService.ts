@@ -1,28 +1,15 @@
-import { GoogleGenAI } from "@google/genai";
-import { AnalysisData, ANALYSIS_SCHEMA } from "../lib/types";
-
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+import { AnalysisData } from "../lib/types";
 
 export async function analyzeMood(text: string): Promise<AnalysisData> {
-  if (!GEMINI_API_KEY) {
-    throw new Error("Gemini API key is missing");
-  }
-
-  const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
-  
-  const response = await ai.models.generateContent({
-    model: "gemini-3-flash-preview",
-    contents: `Analyze the following user text: "${text}"`,
-    config: {
-      systemInstruction: "You are a psychological analyst fluent in English, Hindi, and Telugu. You understand code-mixed languages (like Hinglish). Analyze the user's text and return ONLY a strict JSON object.",
-      responseMimeType: "application/json",
-      responseSchema: ANALYSIS_SCHEMA
-    }
+  const response = await fetch("/api/analyze", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text }),
   });
 
-  if (!response.text) {
-    throw new Error("Empty response from AI");
+  const payload = await response.json().catch(() => null);
+  if (!response.ok) {
+    throw new Error(typeof payload?.error === "string" ? payload.error : "Mood analysis is unavailable.");
   }
-
-  return JSON.parse(response.text) as AnalysisData;
+  return payload as AnalysisData;
 }
