@@ -4,6 +4,7 @@ import { Sparkles, Loader2, CheckCircle2 } from 'lucide-react';
 import { analyzeMood } from '../services/geminiService';
 import { AnalysisData, HistoryEntry } from '../lib/types';
 import AnalysisResult from '../components/AnalysisResult';
+import { loadHistory, saveHistory } from '../lib/storage';
 
 export default function Home() {
   const [text, setText] = useState('');
@@ -32,7 +33,7 @@ export default function Home() {
   const handleSave = () => {
     if (!result) return;
     
-    const history: HistoryEntry[] = JSON.parse(localStorage.getItem('saathi_history') || '[]');
+    const history: HistoryEntry[] = loadHistory();
     const newEntry: HistoryEntry = {
       ...result,
       id: crypto.randomUUID(),
@@ -40,7 +41,7 @@ export default function Home() {
       content: text
     };
     
-    localStorage.setItem('saathi_history', JSON.stringify([newEntry, ...history]));
+    if (!saveHistory([newEntry, ...history])) { setError('Unable to save this entry. Browser storage may be full or unavailable.'); return; }
     setShowSuccess(true);
     setTimeout(() => setShowSuccess(false), 3000);
     
@@ -73,12 +74,13 @@ export default function Home() {
       <section className="max-w-3xl mx-auto space-y-6">
         <div className="bg-white rounded-3xl p-6 shadow-xl shadow-indigo-50 border border-slate-100">
           <textarea
+            maxLength={4000}
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="How are you feeling today? (You can write in any language)..."
             className="w-full min-h-[150px] p-4 rounded-2xl bg-slate-50 border-none focus:ring-2 focus:ring-indigo-500/20 text-lg resize-none placeholder:text-slate-300 transition-all"
           />
-          
+          <p className="mt-2 text-xs text-slate-400">Saathi offers reflective, AI-generated feedback, not a diagnosis or professional care. Avoid entering identifying or highly sensitive information. Saved journal entries stay in this browser.</p>
           <div className="mt-4 flex justify-end">
             <button
               onClick={handleAnalyze}
