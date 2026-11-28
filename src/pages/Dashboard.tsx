@@ -13,6 +13,7 @@ import { Trash2, HeartHandshake, Calendar, AlertCircle } from 'lucide-react';
 import { format } from 'date-fns';
 import { HistoryEntry } from '../lib/types';
 import { generateSeedData } from '../lib/seedData';
+import { loadHistory, saveHistory } from '../lib/storage';
 
 export default function Dashboard() {
   const [history, setHistory] = useState<HistoryEntry[]>([]);
@@ -22,23 +23,22 @@ export default function Dashboard() {
   }, []);
 
   const loadHistory = () => {
-    const data = JSON.parse(localStorage.getItem('saathi_history') || '[]');
+    const data = loadHistory();
     setHistory(data);
   };
 
   const clearHistory = () => {
     if (confirm("Are you sure you want to clear your entire history?")) {
-      localStorage.removeItem('saathi_history');
-      setHistory([]);
+      if (saveHistory([])) setHistory([]);
     }
   };
 
   const loadDemoData = () => {
     const seed = generateSeedData();
-    const current = JSON.parse(localStorage.getItem('saathi_history') || '[]');
-    const merged = [...seed, ...current].sort((a, b) => b.timestamp - a.timestamp);
-    localStorage.setItem('saathi_history', JSON.stringify(merged));
-    setHistory(merged);
+    const current = loadHistory();
+    const byId = new Map([...seed, ...current].map((entry) => [entry.id, entry]));
+    const merged = [...byId.values()].sort((a, b) => b.timestamp - a.timestamp).slice(0, 200);
+    if (saveHistory(merged)) setHistory(merged);
   };
 
   const chartData = [...history]
@@ -82,7 +82,8 @@ export default function Dashboard() {
         <>
           {/* Trend Chart */}
           <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
-            <h3 className="text-lg font-bold mb-6 text-slate-800">Happiness vs Sadness Trend</h3>
+            <h3 className="text-lg font-bold mb-2 text-slate-800">Happiness vs Sadness Trend</h3>
+            <p className="text-xs text-slate-400 mb-6">Self-reflection signals estimated from journal text; not clinical measurements.</p>
             <div className="h-[350px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData}>
