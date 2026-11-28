@@ -58,7 +58,7 @@ export default function AnalysisResult({ data, onSave }: Props) {
         {/* Signals & Summary */}
         <div className="space-y-6">
           <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-400 mb-4">Psychological Signals</h3>
+            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-400 mb-4">Language Cues (Not a Diagnosis)</h3>
             <div className="flex flex-wrap gap-2">
               {data.psychological_signals.map((signal, i) => (
                 <span 
@@ -88,9 +88,8 @@ export default function AnalysisResult({ data, onSave }: Props) {
             <AlertTriangle size={24} />
           </div>
           <div>
-            <h4 className="font-bold text-lg">High Risk Level Detected</h4>
-            <p className="text-sm opacity-90 mb-3">It seems you're going through a very difficult time. Please consider reaching out to a professional or a helpline.</p>
-            <p className="text-sm font-bold">Helpline: 9152987821 (iCall - India)</p>
+            <h4 className="font-bold text-lg">A difficult moment may deserve extra support</h4>
+            <p className="text-sm opacity-90 mb-3">This automated text signal is not a clinical assessment and may be wrong. If you feel unsafe or may be in immediate danger, contact local emergency services or someone you trust.</p>
           </div>
         </div>
       )}
