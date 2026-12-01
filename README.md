@@ -34,7 +34,7 @@ Write in **English, Hindi, Telugu, or mixed/code-mixed language**. Saathi uses *
 
 - Saved in **browser `localStorage`** under **`saathi_history`**.
 - Corrupt JSON, non-array data, or invalid entries are ignored safely.
-- `localStorage` read/write failures do not crash the app.
+- `localStorage` read/write failures do not crash the app. However, `Home.tsx` ignores `saveHistory()`'s result, so a failed save can still show the success message and clear the current entry.
 - **No authentication** and no custom backend sync.
 - AI requests go to **Google Gemini**; your journal data otherwise stays local unless you send it to AI.
 
@@ -53,13 +53,13 @@ Write in **English, Hindi, Telugu, or mixed/code-mixed language**. Saathi uses *
 - **Motion**
 - **`@google/genai`** (Google Gemini API)
 - **lucide-react**, **clsx**, **tailwind-merge**, **date-fns**
-- **Node.js 18+ & npm** (current LTS recommended; verified on Node 24)
+- **Node.js 20.19+ or 22.12+** and npm (use an active LTS release)
 
 ---
 
 ## Requirements
 
-- **Node.js 18+**
+- **Node.js 20.19+ or 22.12+** (as required by the locked Vite React plugin)
 - **npm**
 - **Google Gemini API key** for AI mood analysis (`GEMINI_API_KEY`)
 
@@ -90,7 +90,7 @@ Create a local `.env` in the project root. **Do not commit it.** `.gitignore` ig
 GEMINI_API_KEY=your_api_key_here
 ```
 
-Use a **real** Gemini API key, not `your_api_key_here`. Vite loads `.env` (`loadEnv`) and injects it as `process.env.GEMINI_API_KEY`. For hosted/CI builds, provide `GEMINI_API_KEY` as a secret **at build time**.
+Use a **real** Gemini API key, not `your_api_key_here`. Vite loads `.env` (`loadEnv`) and injects `GEMINI_API_KEY` into the browser bundle. The key is publicly recoverable and must not be treated as a secret; no backend proxy is included. Do not commit the key, and restrict its use and quota before deploying the client.
 
 ### 4. Run
 
@@ -147,6 +147,8 @@ Saathi/
 | `npm run lint` | Type-check with `tsc --noEmit` |
 | `npm run clean` | Remove `dist/` (cross-platform) |
 
+No automated test runner or test script is defined in `package.json`.
+
 ---
 
 ## Verify
@@ -165,7 +167,7 @@ A local `.env` with a valid `GEMINI_API_KEY` is only needed to test AI analysis,
 - `.gitignore` protects `.env*`, `node_modules/`, `dist/`, `build/`, and allows `!.env.example`.
 - Commit **`package-lock.json`**.
 - Do **not** commit `.env`, `dist/`, `node_modules/`, logs, or secrets.
-- Keep `GEMINI_API_KEY` out of source; use `.env.example` + local `.env` + CI secrets.
+- Do not commit `GEMINI_API_KEY`. Because the key is bundled into client code, a CI secret does not keep it private in the deployed app; restrict it or add a server-side proxy before production.
 - No backend service or extra server scripts are included.
 
 ---
